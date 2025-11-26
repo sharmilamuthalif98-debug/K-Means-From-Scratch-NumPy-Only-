@@ -1,0 +1,21 @@
+K-MEANS CLUSTERING REPORT
+
+1. Choice of K using the Elbow Method
+   The optimal number of clusters (K) was determined using the Elbow Method, where the Within-Cluster Sum of Squares (WCSS) was calculated for K values from 2 to 10. The plotted WCSS curve showed a clear elbow point at K = 4. This indicates that increasing the number of clusters beyond four does not significantly reduce WCSS, meaning four clusters provide the best balance between accuracy and simplicity. This choice also aligns with the underlying synthetic data, which was generated with four true centers.
+
+2. Comparison of Scratch Implementation vs Scikit-Learn KMeans
+   The custom K-Means algorithm implemented using NumPy was compared to the standard implementation from scikit-learn.
+
+Similarity of results:
+
+* Both algorithms produced clusters in the same general regions.
+* Centroid positions from the scratch and scikit-learn methods were almost identical, with only minor variations due to initialization randomness.
+* Label assignments were highly consistent, confirmed by a high Adjusted Rand Index (close to 1.0), indicating strong agreement between both implementations.
+
+Performance differences:
+
+* The scikit-learn implementation converged faster due to optimized internal routines.
+* The scratch implementation required more iterations but still achieved accurate convergence.
+
+3. Interpretation of Final Clusters
+   Both the scratch and scikit-learn KMeans algorithms successfully grouped the data into four meaningful clusters. The visual plots showed well-separated groups, reflecting the true underlying structure of the dataset. The centroids correctly represented the central positions of these groups, confirming that K = 4 was the appropriate choice. The consistency between both implementations validates the correctness of the custom NumPy-based algorithm.
